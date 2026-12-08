@@ -1,15 +1,7 @@
-﻿const nodemailer = require("nodemailer");
-
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
+﻿const sendEmail = require("./emailService");
 
 async function sendResetEmail(email, resetLink) {
-    await transporter.sendMail({
+    await sendEmail({
         from: `"EduSphere Security" <${process.env.EMAIL_USER}>`,
         to: email,
         subject: "EduSphere - Password Reset Request",

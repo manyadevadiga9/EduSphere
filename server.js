@@ -14,13 +14,25 @@ const authorizeRoles = require("./middleware/roleMiddleware");
 const securityMiddleware = require("./middleware/securityMiddleware");
 
 const app = express();
+
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+const cloudDemo = process.env.CLOUD_DEMO === "true";
+
+if (cloudDemo) {
+    app.set("trust proxy", 1);
+}
+
+if (!cloudDemo) {
+    app.use(cors());
+}
 app.use(express.json({ limit: "100kb" }));
 
 // Security middleware
 securityMiddleware(app);
+
+);
+}
 
 // Frontend files
 app.use(express.static(path.join(__dirname, "public")));
@@ -87,7 +99,7 @@ if (process.env.DEMO_MODE !== "true") {
 
 // Start server
 connectDB().then(() => {
-    app.listen(PORT, "127.0.0.1", () => {
+    app.listen(PORT, cloudDemo ? "0.0.0.0" : "127.0.0.1", () => {
         console.log("================================");
         console.log("EduSphere Backend Server");
         console.log("MongoDB Connected");
@@ -97,21 +109,3 @@ connectDB().then(() => {
         console.log("================================");
     });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

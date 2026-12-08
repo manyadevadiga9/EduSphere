@@ -265,6 +265,3 @@ const existing = await User.findOne({ email });
 });
 
 module.exports = router;
-
-
-
