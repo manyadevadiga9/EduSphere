@@ -31,9 +31,6 @@ app.use(express.json({ limit: "100kb" }));
 // Security middleware
 securityMiddleware(app);
 
-);
-}
-
 // Frontend files
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -109,3 +106,4 @@ connectDB().then(() => {
         console.log("================================");
     });
 });
+
