@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/student-portal.css">
+
+    <script src="/js/student.js" defer></script>
+    <script src="/js/student-profile.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>My Profile</h2>
+                <p>Student Academic Workspace</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="studentAvatar">S</div>
+                <div>
+                    <strong id="studentName"></strong>
+                    <p>Student</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>My Profile</h1>
+                <p>View your personal and academic identity.</p>
+            </div>
+
+            <p id="academicMessage" role="status"></p>
+
+            <div id="academicWorkspace"></div>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+

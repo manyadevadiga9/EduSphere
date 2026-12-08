@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSphere | Academic Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">Edu<span>Sphere</span></div>
+        <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+        <div class="portal-label">Academic Portal</div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="tag">NEXT GENERATION ACADEMIC MANAGEMENT</div>
+
+            <h1>Edu<span>Sphere</span></h1>
+
+            <h2>Your Complete Academic Ecosystem</h2>
+
+            <p>
+                A unified platform for managing student records,
+                academic performance and institutional data.
+            </p>
+
+            <div class="features">
+                <span>Secure Access</span>
+                <span>Smart Management</span>
+                <span>Connected Campus</span>
+            </div>
+        </section>
+
+        <section class="auth-card">
+
+            <div class="role-tabs">
+    <button type="button" id="managementTab" class="active">
+        <span class="role-icon">&#128737;</span>
+        Management
+    </button>
+    <button type="button" id="studentTab">
+        <span class="role-icon">&#127891;</span>
+        Student
+    </button>
+</div>
+
+            <form id="loginForm"><input type="hidden" id="portalRole" value="management">
+
+                <h2 id="loginHeading">Management Login</h2>
+                <p class="subtitle" id="loginSubtitle">Sign in to your management workspace.</p>
+
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email" required>
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-field">
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password" required>
+                    <button type="button" id="togglePassword">Show</button>
+                </div>
+
+                <div class="forgot-password-row">
+    <a href="/forgot-password.html">Forgot Password?</a>
+</div><button type="submit" class="primary-btn">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" class="message" role="status"></p>
+    <p id="managementNote" class="portal-note">Authorized management personnel only</p>
+    <button type="button" id="registerTab" class="switch-link" hidden>New student? Register here</button>
+
+            </form>
+
+            <form id="registerForm" hidden>
+
+                <h2 id="registerHeading">Create Account</h2>
+                <p class="subtitle" id="registerSubtitle">Get started with EduSphere.</p>
+
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name" required>
+
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword"
+                    placeholder="Minimum 8 characters"
+                    autocomplete="new-password"
+                    minlength="8" required>
+
+                <div id="managementRegisterFields" hidden>
+
+    
+
+    
+<label for="registerOTP">
+        Email Verification Code
+    </label>
+
+    <div class="otp-field">
+        <input type="text"
+            id="registerOTP"
+            placeholder="Enter 6-digit OTP"
+            maxlength="6"
+            inputmode="numeric"
+            autocomplete="one-time-code">
+
+        <button type="button" id="sendOTP">
+            Send OTP
+        </button>
+    </div>
+
+    <p id="otpMessage" class="message" role="status"></p>
+
+</div>
+<button type="submit" class="primary-btn" id="registerSubmit">
+                    Create Account
+                </button>
+
+                <p id="registerMessage" class="message" role="status"></p>
+    <button type="button" id="loginTab" class="switch-link">Already registered? Sign In</button>
+
+            </form>
+
+            <div class="secure-text">
+                Protected by JWT Authentication
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        EduSphere | Atria Institute of Technology
+        <br>
+        Department of Information Science &amp; Engineering
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+

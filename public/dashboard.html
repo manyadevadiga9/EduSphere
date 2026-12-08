@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSphere | Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h1>Edu<span>Sphere</span></h1>
+            <p>Academic Management</p>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <button id="overviewBtn" class="nav-item active">
+                Overview
+            </button>
+
+            <button id="studentsBtn" class="nav-item">
+                Student Records
+            </button>
+
+            <button id="addStudentNav" class="nav-item">
+                Add Student
+            </button>
+
+            <button id="marksBtn" class="nav-item">
+                Academic Marks
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Atria Institute of Technology</p>
+            <button id="logoutBtn" class="logout-btn">
+                Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuBtn" class="menu-btn"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div>
+                <h2>Academic Dashboard</h2>
+                <p>Your Complete Academic Ecosystem</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="avatar">A</div>
+
+                <div>
+                    <strong id="userName">Administrator</strong>
+                    <small>Academic Portal</small>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <section class="welcome-banner">
+                <p>ATRIA INSTITUTE OF TECHNOLOGY</p>
+                <h1 id="welcomeText">Welcome, Administrator</h1>
+                <span>Manage your students and academic records in one place.</span>
+            </section>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <span>Registered students</span>
+                </article>
+
+                <article class="stat-card green">
+                    <p>Active Students</p>
+                    <h2 id="activeStudents">0</h2>
+                    <span>Currently enrolled</span>
+                </article>
+
+                <article class="stat-card orange">
+                    <p>Inactive Students</p>
+                    <h2 id="inactiveStudents">0</h2>
+                    <span>Inactive records</span>
+                </article>
+
+                <article class="stat-card purple">
+                    <p>Average Marks</p>
+                    <h2 id="averageMarks">0</h2>
+                    <span>Academic performance</span>
+                </article>
+
+            </section>
+
+            <section class="directory" id="studentDirectory">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Manage and monitor student records</p>
+                    </div>
+
+                    <button id="addStudentBtn" class="primary-btn">
+                        + Add Student
+                    </button>
+                </div>
+
+                <div class="toolbar">
+
+                    <input type="search" id="searchInput"
+                        aria-label="Search students"
+                        placeholder="Search by name, USN or email">
+
+                    <select id="sortSelect" aria-label="Sort students">
+                        <option value="name">Sort by Name</option>
+                        <option value="marks">Highest Marks</option>
+                        <option value="newest">Recently Added</option>
+                    </select>
+
+                    <select id="limitSelect" aria-label="Students per page">
+                        <option value="5">5 per page</option>
+                        <option value="10" selected>10 per page</option>
+                        <option value="20">20 per page</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>USN</th>
+                                <th>Email</th>
+                                <th>Average Marks</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+                            <tr>
+                                <td colspan="6">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="pagination">
+                    <p id="pageInfo">Page 1</p>
+
+                    <div>
+                        <button id="prevBtn">Previous</button>
+                        <button id="nextBtn">Next</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                EduSphere | Department of Information Science and Engineering
+            </footer>
+
+        </div>
+
+    </main>
+
+    <dialog id="studentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Student</h2>
+                <button type="button" id="closeModal"
+                    aria-label="Close dialog">X</button>
+            </div>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="studentId">
+
+                <label for="studentName">Full Name</label>
+                <input type="text" id="studentName" required>
+
+                <label for="rollNumber">USN / Roll Number</label>
+                <input type="text" id="rollNumber" required>
+
+                <label for="studentEmail">Email Address</label>
+                <input type="email" id="studentEmail" required>
+
+                <label>Subject-wise Marks</label>
+
+                <div id="marksContainer"></div>
+
+                <button type="button" id="addSubjectBtn">
+                    + Add Subject
+                </button>
+
+                <label for="studentStatus">Student Status</label>
+
+                <select id="studentStatus">
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Save Student
+                </button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <div id="toast" role="status" hidden></div>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/js/student-directory.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Student Directory</h2>
+                <p>Manage Academic Records</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>Student Directory</h1>
+                <p>Manage and organize student academic records.</p>
+            </div>
+
+            <section class="dashboard-panel">
+
+                <div class="directory-heading">
+
+                    <div>
+                        <h2>All Students</h2>
+                        <p id="studentCount">Loading records...</p>
+                    </div>
+
+                    <a href="/management/add-student.html"
+                       class="directory-add-btn">
+                        + Add Student
+                    </a>
+
+                </div>
+
+                <div class="directory-toolbar">
+
+                    <input type="search"
+                        id="studentSearch"
+                        placeholder="Search name, USN or email...">
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="marks">Highest Marks</option>
+                    </select>
+
+                </div>
+
+                <p id="directoryMessage" role="status"></p>
+
+                <div class="table-wrapper">
+                    <table class="student-directory-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>USN</th>
+                                <th>Email Address</th>
+                                <th>Average Marks</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+
+                    </table>
+                </div>
+
+                <div class="directory-pagination">
+
+    
+
+    <button id="previousPage">Previous</button>
+
+    <div id="pageNumbers"></div>
+
+    <button id="nextPage">Next</button>
+
+    <span id="pageInfo">Page 1</span>
+
+</div>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+

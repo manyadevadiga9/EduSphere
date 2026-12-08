@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/js/management-profile.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>My Profile</h2>
+                <p>Management Account</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>My Profile</h1>
+                <p>View and manage your personal account information.</p>
+            </div>
+
+            <section class="management-profile-banner">
+
+                <div class="profile-large-avatar" id="profileAvatar">--</div>
+
+                <div class="profile-identity">
+                    <h1 id="profileName">Loading...</h1>
+                    <p>Management Administrator</p>
+                    <span class="profile-active-badge" id="profileStatus">
+                        Loading account...
+                    </span>
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel profile-details-panel">
+
+                <div class="directory-heading">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Manage your registered account details</p>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="management-profile-grid">
+
+                        <div class="profile-field">
+                            <label for="fullName">Full Name</label>
+                            <input id="fullName" type="text"
+                                minlength="2" maxlength="100"
+                                required disabled>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="profileEmail">Email Address</label>
+                            <input id="profileEmail" type="email" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Account Role</label>
+                            <div class="profile-readonly">Management</div>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Institution</label>
+                            <div class="profile-readonly">
+                                Atria Institute of Technology
+                            </div>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Member Since</label>
+                            <div class="profile-readonly" id="memberSince">--</div>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Last Updated</label>
+                            <div class="profile-readonly" id="lastUpdated">--</div>
+                        </div>
+
+                    </div>
+
+                    <p id="profileMessage" role="status"></p>
+
+                    <div class="profile-action-buttons">
+
+                        <button type="button" id="editProfile"
+                            class="profile-primary-btn" disabled>
+                            Edit Profile
+                        </button>
+
+                        <button type="submit" id="saveProfile"
+                            class="profile-primary-btn" hidden>
+                            Save Changes
+                        </button>
+
+                        <button type="button" id="cancelProfile"
+                            class="profile-secondary-btn" hidden>
+                            Cancel
+                        </button>
+
+                        <a href="/management/settings.html"
+                            class="profile-secondary-btn">
+                            Account Settings
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="dashboard-panel profile-security-panel">
+                <h2>Account Security</h2>
+                <p>Your email address and account role are protected.
+                   Password management is available through Account Settings.</p>
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

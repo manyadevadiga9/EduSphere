@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings & Security | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/settings.css">
+
+    <script src="/js/student.js" defer></script>
+    <script src="/js/student-settings.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Settings & Security</h2>
+                <p>Student Account Settings</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="studentAvatar">A</div>
+                <div>
+                    <strong id="studentName"></strong>
+                    <p>Student</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1>Settings & Security</h1>
+
+                <p>
+                    Manage your account credentials,
+                    password and session security.
+                </p>
+
+            </div>
+
+            <div class="settings-grid">
+
+                <section class="dashboard-panel">
+
+                    <h2>Change Password</h2>
+
+                    <p class="settings-description">
+                        Keep your Student account secure
+                        with a strong password.
+                    </p>
+
+                    <form id="changePasswordForm">
+
+                        <div class="settings-field">
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                    id="currentPassword"
+                                    autocomplete="current-password"
+                                    placeholder="Enter current password"
+                                    required>
+
+                                <button type="button"
+                                    class="password-toggle"
+                                    data-target="currentPassword">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                    id="newPassword"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    maxlength="72"
+                                    placeholder="Enter new password"
+                                    required>
+
+                                <button type="button"
+                                    class="password-toggle"
+                                    data-target="newPassword">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="password-strength">
+                            <div class="strength-track">
+                                <div id="strengthBar"></div>
+                            </div>
+
+                            <p id="strengthLabel">
+                                Password strength
+                            </p>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="confirmPassword">
+                                Confirm New Password
+                            </label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                    id="confirmPassword"
+                                    autocomplete="new-password"
+                                    placeholder="Confirm new password"
+                                    required>
+
+                                <button type="button"
+                                    class="password-toggle"
+                                    data-target="confirmPassword">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        
+
+                        <p id="settingsMessage" role="status"></p>
+
+                        <button type="submit"
+                            id="updatePassword"
+                            class="settings-primary-btn"
+                            disabled>
+                            Update Password
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <h2>Account Security</h2>
+
+                    <p class="settings-description">
+                        Security mechanisms protecting your account.
+                    </p>
+
+                    <div class="security-item">
+                        <div>
+                            <h4>JWT Authentication</h4>
+                            <p>Protected API access</p>
+                        </div>
+                        <span>Enabled</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div>
+                            <h4>Password Hashing</h4>
+                            <p>BCrypt password protection</p>
+                        </div>
+                        <span>Enabled</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div>
+                            <h4>Role-Based Access</h4>
+                            <p>Student permissions</p>
+                        </div>
+                        <span>Enabled</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div>
+                            <h4>Session Invalidation</h4>
+                            <p>Old sessions expire after password change</p>
+                        </div>
+                        <span>Enabled</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div>
+                            <h4>Password Recovery</h4>
+                            <p>Email-based password reset</p>
+                        </div>
+                        <span>Enabled</span>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="dashboard-panel session-panel">
+
+                <h2>Session Student</h2>
+
+                <p class="settings-description">
+                    Sign out securely from your current browser session.
+                </p>
+
+                <button id="settingsLogout"
+                    class="settings-logout-btn"
+                    type="button" disabled>
+                    Logout
+                </button>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+
+

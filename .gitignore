@@ -1,0 +1,30 @@
+﻿# Dependencies
+node_modules/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backups
+backup/
+backups/
+*.backup.js
+*-backup.js
+*-backup.html
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp/
+tmp/

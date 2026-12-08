@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Student | EduSphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/management.js" defer></script>
+    <script src="/js/delete-student.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Delete Student</h2>
+                <p>Academic Administration</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <section class="dashboard-panel delete-card">
+
+                <div class="delete-icon">&#9888;</div>
+
+                <h1>Delete Student</h1>
+
+                <p>Review the student details before proceeding.</p>
+
+                <p id="deleteMessage" role="status"></p>
+
+                <div id="deleteDetails" hidden>
+
+                    <div class="student-information-grid">
+
+                        <div>
+                            <label>Student Name</label>
+                            <strong id="deleteName"></strong>
+                        </div>
+
+                        <div>
+                            <label>USN</label>
+                            <strong id="deleteUSN"></strong>
+                        </div>
+
+                        <div>
+                            <label>Email Address</label>
+                            <strong id="deleteEmail"></strong>
+                        </div>
+
+                        <div>
+                            <label>Enrollment Status</label>
+                            <strong id="deleteStatus"></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="delete-warning">
+                        <strong>Permanent Deletion</strong>
+                        <p>
+                            This student record and all recorded
+                            academic marks will be permanently deleted.
+                            This action cannot be undone.
+                        </p>
+                    </div>
+
+                    <label class="delete-confirmation">
+                        <input type="checkbox" id="confirmDelete">
+                        I understand that this action cannot be undone.
+                    </label>
+
+                    <div class="student-form-actions">
+
+                        <a href="/management/students.html"
+                           class="secondary-form-btn">
+                            Cancel
+                        </a>
+
+                        <button id="deleteButton"
+                                class="danger-button" disabled>
+                            Delete Student
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

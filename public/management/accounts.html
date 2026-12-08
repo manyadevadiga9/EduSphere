@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Approval | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/accounts.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/js/account-approval.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Account Approval</h2>
+                <p>Student Access Management</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1>Account Approval</h1>
+
+                <p>
+                    Verify student registrations and manage
+                    access to academic records.
+                </p>
+
+            </div>
+
+            <div class="stats-grid approval-stats">
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#9203;</span>
+                    <p>Pending Accounts</p>
+                    <h2 id="approvalPending">--</h2>
+                    <small>Awaiting verification</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#10003;</span>
+                    <p>Approved Accounts</p>
+                    <h2 id="approvalApproved">--</h2>
+                    <small>Academic access granted</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#10005;</span>
+                    <p>Rejected Accounts</p>
+                    <h2 id="approvalRejected">--</h2>
+                    <small>Academic access denied</small>
+                </article>
+
+            </div>
+
+            <section class="dashboard-panel">
+
+                <div class="directory-heading">
+                    <div>
+                        <h2>Student Registrations</h2>
+                        <p id="accountCount">Loading accounts...</p>
+                    </div>
+
+                    <button id="refreshAccounts"
+                        class="secondary-form-btn">
+                        Refresh Accounts
+                    </button>
+                </div>
+
+                <div class="account-search-wrapper">
+
+                    <input type="search"
+                        id="accountSearch"
+                        aria-label="Search accounts"
+                        placeholder="Search student name, email or USN...">
+
+                </div>
+
+                <div class="account-filters">
+
+                    <button class="account-filter active"
+                        data-status="all">All Accounts</button>
+
+                    <button class="account-filter"
+                        data-status="pending">Pending</button>
+
+                    <button class="account-filter"
+                        data-status="approved">Approved</button>
+
+                    <button class="account-filter"
+                        data-status="rejected">Rejected</button>
+
+                </div>
+
+                <p id="accountMessage" role="status"></p>
+
+                <div id="accountList"></div>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

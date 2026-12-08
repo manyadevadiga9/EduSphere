@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Students | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/import-students.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/vendor/exceljs.min.js" defer></script>
+    <script src="/js/import-students.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Import Students</h2>
+                <p>Bulk Student Management</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>Import Students</h1>
+                <p>Upload student records using an Excel spreadsheet.</p>
+            </div>
+
+            <section class="dashboard-panel">
+
+                <h2>Academic Information</h2>
+                <p>Select the class to which these students belong.</p>
+
+                <div class="student-form-grid import-academic-grid">
+
+                    <div class="student-field">
+                        <label for="importDepartment">Department</label>
+                        <select id="importDepartment">
+                            <option value="">Select Department</option>
+                            <option value="ISE">ISE</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AIML">AIML</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="ME">Mechanical</option>
+                            <option value="CIVIL">Civil</option>
+                        </select>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="importSemester">Semester</label>
+                        <select id="importSemester">
+                            <option value="">Select Semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="importSection">Section</label>
+                        <select id="importSection">
+                            <option value="">Select Section</option>
+                            <option value="A">Section A</option>
+                            <option value="B">Section B</option>
+                            <option value="C">Section C</option>
+                            <option value="D">Section D</option>
+                        </select>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="importYear">Academic Year</label>
+                        <select id="importYear">
+                            <option value="">Select Academic Year</option>
+                            <option value="2025-2026">2025-2026</option>
+                            <option value="2026-2027">2026-2027</option>
+                            <option value="2027-2028">2027-2028</option>
+                            <option value="2028-2029">2028-2029</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel import-panel">
+
+                <div class="directory-heading">
+                    <div>
+                        <h2>Upload Excel Sheet</h2>
+                        <p>Required columns: Name, USN and Email.</p>
+                    </div>
+
+                    <button type="button"
+                        class="secondary-form-btn"
+                        id="downloadTemplate">
+                        Download Template
+                    </button>
+                </div>
+
+                <div class="upload-zone" id="uploadZone">
+
+                    <div class="upload-symbol">+</div>
+
+                    <h3>Choose your Excel file</h3>
+
+                    <p>Drag and drop or browse your files.</p>
+
+                    <input type="file"
+                        id="excelFile"
+                        accept=".xlsx"
+                        hidden>
+
+                    <button type="button"
+                        id="browseExcel"
+                        class="directory-add-btn">
+                        Browse Files
+                    </button>
+
+                    <p id="selectedFileName">No file selected</p>
+
+                    <small>Excel .xlsx only | Maximum 100 students</small>
+
+                </div>
+
+                <p id="importMessage" role="status"></p>
+
+                <button type="button"
+                    class="directory-add-btn"
+                    id="previewStudents" disabled>
+                    Validate & Preview Students
+                </button>
+
+            </section>
+
+            <section class="dashboard-panel import-panel"
+                id="previewPanel" hidden>
+
+                <h2>Student Preview</h2>
+                <p id="previewCount"></p>
+
+                <div class="import-table-wrapper">
+                    <table class="import-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Name</th>
+                                <th>USN</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="previewTable"></tbody>
+
+                    </table>
+                </div>
+
+                <button type="button"
+                    id="confirmImport"
+                    class="directory-add-btn" disabled>
+                    Confirm Student Import
+                </button>
+
+            </section>
+
+            <section class="dashboard-panel import-panel"
+                id="importResult" hidden>
+
+                <h2>Import Summary</h2>
+
+                <div class="import-results-grid">
+
+                    <div class="import-result-card">
+                        <p>Imported</p>
+                        <h2 id="importedCount">0</h2>
+                    </div>
+
+                    <div class="import-result-card">
+                        <p>Duplicates</p>
+                        <h2 id="duplicateCount">0</h2>
+                    </div>
+
+                    <div class="import-result-card">
+                        <p>Invalid</p>
+                        <h2 id="invalidCount">0</h2>
+                    </div>
+
+                    <div class="import-result-card">
+                        <p>Failed</p>
+                        <h2 id="failedCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div id="importDetails"></div>
+
+                <a href="/management/students.html"
+                    class="secondary-form-btn">
+                    View Student Directory
+                </a>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

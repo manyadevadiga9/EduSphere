@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Management | EduSphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/management.js" defer></script>
+    <script src="/js/marks-management.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Marks Management</h2>
+                <p>Academic Performance</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1>Marks Management</h1>
+
+                <p>Manage and monitor student academic performance.</p>
+            </div>
+
+            <section class="dashboard-panel">
+
+                <h2>Select Student</h2>
+
+                <p>Search by student name or USN.</p>
+
+                <div class="student-form">
+
+                    <input type="search"
+                        id="marksSearch"
+                        placeholder="Search student name or USN..."
+                        aria-label="Search students">
+
+                </div>
+
+                <div id="marksSearchResults"></div>
+
+            </section>
+
+            <p id="marksMessage" role="status"></p>
+
+            <div id="marksWorkspace" hidden>
+
+                <section class="student-profile-banner">
+
+                    <div class="large-student-avatar"
+                         id="marksAvatar"></div>
+
+                    <div>
+                        <h1 id="marksStudentName"></h1>
+                        <p id="marksStudentUSN"></p>
+                    </div>
+
+                </section>
+
+                <div class="stats-grid marks-stats">
+
+                    <article class="stat-card">
+                        <p>Total Subjects</p>
+                        <h2 id="marksSubjectCount">--</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Average Marks</p>
+                        <h2 id="marksAverage">--</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Highest Marks</p>
+                        <h2 id="marksHighest">--</h2>
+                    </article>
+
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="directory-heading">
+
+                        <div>
+                            <h2>Subject-wise Marks</h2>
+                            <p>Update academic marks below.</p>
+                        </div>
+
+                        <button type="button"
+                            id="addMarkSubject"
+                            class="secondary-form-btn">
+                            + Add Subject
+                        </button>
+
+                    </div>
+
+                    <form id="marksForm" class="student-form">
+
+                        <div id="academicMarksContainer"></div>
+
+                        <p id="marksSaveMessage" role="status"></p>
+
+                        <div class="student-form-actions">
+
+                            <button type="button"
+                                id="reloadMarks"
+                                class="secondary-form-btn">
+                                Discard Changes
+                            </button>
+
+                            <button type="submit"
+                                class="directory-add-btn">
+                                Save Academic Marks
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

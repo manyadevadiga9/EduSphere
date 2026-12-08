@@ -1,0 +1,212 @@
+﻿
+.approval-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+#approvalPending {
+    color: #fbbf24;
+}
+
+#approvalApproved {
+    color: #34d399;
+}
+
+#approvalRejected {
+    color: #fb7185;
+}
+
+.account-search-wrapper {
+    margin: 20px 0;
+}
+
+.account-search-wrapper input,
+.account-usn-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #34465e;
+    border-radius: 10px;
+    background: #0d1c30;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+}
+
+.account-search-wrapper input:focus,
+.account-usn-input:focus {
+    border-color: #38bdf8;
+}
+
+.account-search-wrapper input::placeholder,
+.account-usn-input::placeholder {
+    color: #94a3b8;
+}
+
+.account-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.account-filter {
+    padding: 11px 18px;
+    border: 1px solid #34465e;
+    border-radius: 9px;
+    background: #1b304b;
+    color: #cbd5e1;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.account-filter.active {
+    background: #2563eb;
+    border-color: #38bdf8;
+    color: white;
+}
+
+#accountList {
+    display: grid;
+    gap: 18px;
+}
+
+.account-card {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.035);
+}
+
+.account-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1e4976;
+    color: #7dd3fc;
+    font-weight: 700;
+}
+
+.account-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.account-info h3 {
+    color: #f8fafc;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.account-info p {
+    color: #94a3b8;
+    margin: 4px 0;
+}
+
+.approval-badge {
+    display: inline-flex;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.approval-badge.pending {
+    background: rgba(251,191,36,0.12);
+    color: #fbbf24;
+}
+
+.approval-badge.approved {
+    background: rgba(52,211,153,0.12);
+    color: #34d399;
+}
+
+.approval-badge.rejected {
+    background: rgba(251,113,133,0.12);
+    color: #fb7185;
+}
+
+.account-verification {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.account-verification label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.account-actions button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-account {
+    background: #166534;
+    border: 1px solid #22c55e;
+    color: #dcfce7;
+}
+
+.reject-account,
+.revoke-account {
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(248,113,113,0.3);
+    color: #fca5a5;
+}
+
+.account-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.account-empty {
+    padding: 35px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+#accountMessage {
+    color: #fca5a5;
+}
+
+#accountMessage.success {
+    color: #34d399;
+}
+
+@media (max-width: 700px) {
+    .approval-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 18px;
+    }
+
+    .account-actions button {
+        flex: 1;
+    }
+}
+

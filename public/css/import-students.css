@@ -1,0 +1,156 @@
+﻿.import-academic-grid {
+    margin-top: 24px;
+}
+
+.import-panel {
+    margin-top: 24px;
+}
+
+.upload-zone {
+    padding: 45px 20px;
+    margin: 25px 0;
+    border: 2px dashed #405775;
+    border-radius: 16px;
+    background: rgba(56,189,248,0.035);
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.upload-zone.dragging {
+    border-color: #38bdf8;
+    background: rgba(56,189,248,0.12);
+}
+
+.upload-symbol {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 16px;
+    background: #1e3a5f;
+    color: #7dd3fc;
+    font-size: 36px;
+}
+
+.upload-zone h3 {
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+.upload-zone p {
+    color: #94a3b8;
+    margin: 14px 0;
+}
+
+.upload-zone small {
+    color: #64748b;
+}
+
+#browseExcel {
+    margin: 15px 0;
+}
+
+#selectedFileName {
+    color: #93c5fd;
+    overflow-wrap: anywhere;
+}
+
+.import-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.import-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.import-table th,
+.import-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.import-table th {
+    background: #0d1c30;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.import-table td {
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.import-results-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.import-result-card {
+    padding: 22px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.import-result-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.import-result-card h2 {
+    margin-top: 12px;
+    font-size: 30px;
+}
+
+#importedCount {
+    color: #34d399;
+}
+
+#duplicateCount {
+    color: #fbbf24;
+}
+
+#invalidCount,
+#failedCount {
+    color: #fb7185;
+}
+
+#importMessage {
+    margin: 18px 0;
+    color: #fca5a5;
+}
+
+#importMessage.success,
+.import-valid {
+    color: #34d399;
+}
+
+.import-invalid {
+    color: #fb7185;
+}
+
+#importDetails {
+    margin: 20px 0;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+    .import-results-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}

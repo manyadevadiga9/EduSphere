@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/classroom.css">
+    <link rel="stylesheet" href="/css/classroom-analytics.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/js/classroom.js" defer></script>
+    <script src="/js/subject-marks.js" defer></script>
+    <script src="/js/classroom-analytics.js" defer></script>
+    <script src="/vendor/exceljs.min.js" defer></script>
+    <script src="/js/classroom-reports.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Classroom Workspace</h2>
+                <p>Faculty Academic Management</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <a href="/management/classrooms.html"
+                class="classroom-back">
+                &#8592; Back to My Classrooms
+            </a>
+
+            <div class="welcome-banner">
+
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1 id="subjectTitle">Loading Classroom...</h1>
+                <p id="classroomInformation"></p>
+                <p id="classroomState"></p>
+
+            </div>
+
+            <div class="individual-classroom-stats">
+
+                <div class="individual-stat">
+                    <p>Total Students</p>
+                    <h2 id="totalClassStudents">0</h2>
+                    <span>Automatically allocated</span>
+                </div>
+
+                <div class="individual-stat">
+                    <p>Class Average</p>
+                    <h2 id="classAverage">--</h2>
+                    <span>Subject performance</span>
+                </div>
+
+                <div class="individual-stat">
+                    <p>Marks Entered</p>
+                    <h2 id="marksEntered">--</h2>
+                    <span>Completed records</span>
+                </div>
+
+                <div class="individual-stat">
+                    <p>Pending Marks</p>
+                    <h2 id="pendingMarks">--</h2>
+                    <span>Awaiting evaluation</span>
+                </div>
+
+            </div>
+
+            <div class="classroom-tabs">
+
+                <button class="classroom-tab active"
+                    data-panel="studentsPanel">
+                    Students
+                </button>
+
+                <button class="classroom-tab"
+                    data-panel="marksPanel">
+                    Marks Management
+                </button>
+
+                <button class="classroom-tab"
+                    data-panel="analyticsPanel">
+                    Analytics
+                </button>
+
+                <button class="classroom-tab"
+                    data-panel="reportsPanel">
+                    Reports
+                </button>
+
+            </div>
+
+            <p id="classroomPageMessage" role="status"></p>
+
+            <section class="dashboard-panel classroom-section"
+                id="studentsPanel">
+
+                <div class="directory-heading">
+                    <div>
+                        <h2>Classroom Students</h2>
+                        <p>Students automatically matched to this classroom.</p>
+                    </div>
+
+                    <button id="refreshClassroom"
+                        class="secondary-form-btn">
+                        Refresh Students
+                    </button>
+                </div>
+
+                <div class="classroom-search-bar">
+
+                    <input type="search"
+                        id="searchClassStudents"
+                        placeholder="Search student name or USN">
+
+                    <span id="studentListCount"></span>
+
+                </div>
+
+                <div class="classroom-table-wrapper">
+
+                    <table class="classroom-student-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sl. No.</th>
+                                <th>Student Name</th>
+                                <th>USN</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>Section</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="classroomStudentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyClassroom" hidden>
+                    <h3>No matching students found</h3>
+                    <p>Add student records with the correct academic details.</p>
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel classroom-section"
+    id="marksPanel" hidden>
+
+    <div class="directory-heading">
+        <div>
+            <h2>Subject Marks Management</h2>
+            <p>Enter marks for the students in this classroom.</p>
+        </div>
+
+        <button id="saveSubjectMarks"
+            class="directory-add-btn" disabled>
+            Save All Marks
+        </button>
+    </div>
+
+    <div class="marks-instruction">
+        <strong>Marks Entry Instructions</strong>
+        <p>IA 1: 40 marks | IA 2: 40 marks | Assignment: 20 marks.
+The total is calculated automatically.
+Leave pending assessments blank.</p>
+    </div>
+
+    <div class="classroom-search-bar">
+        <input type="search"
+            id="searchMarksStudent"
+            placeholder="Search student name or USN">
+
+        <span id="marksProgress"></span>
+    </div>
+
+    <div class="classroom-table-wrapper">
+        <table class="classroom-student-table">
+            <thead>
+                <tr>
+                    <th>Sl. No.</th>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>IA 1 (40)</th>
+<th>IA 2 (40)</th>
+<th>Assignment (20)</th>
+<th>Total (100)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="subjectMarksTable"></tbody>
+        </table>
+    </div>
+
+    <p id="subjectMarksMessage" role="status"></p>
+
+</section>
+
+            <section class="dashboard-panel classroom-section"
+    id="analyticsPanel" hidden>
+
+    <div class="directory-heading">
+        <div>
+            <h2>Classroom Performance Analytics</h2>
+            <p>Analysis based on saved subject marks.</p>
+        </div>
+
+        <button id="refreshAnalytics"
+            class="secondary-form-btn">
+            Refresh Analytics
+        </button>
+    </div>
+
+    <div class="analytics-threshold student-field">
+        <label for="passingMarks">Passing Marks (out of 100)</label>
+        <input type="number" id="passingMarks"
+            min="0" max="100" value="40">
+    </div>
+
+    <div class="class-analytics-grid">
+
+        <div class="class-analytics-card">
+            <p>Class Average</p>
+            <h2 id="analyticsAverage">--</h2>
+        </div>
+
+        <div class="class-analytics-card">
+            <p>Highest Marks</p>
+            <h2 id="analyticsHighest">--</h2>
+        </div>
+
+        <div class="class-analytics-card">
+            <p>Lowest Marks</p>
+            <h2 id="analyticsLowest">--</h2>
+        </div>
+
+        <div class="class-analytics-card">
+            <p>Pass Percentage</p>
+            <h2 id="analyticsPassRate">--</h2>
+        </div>
+
+    </div>
+
+    <div class="assessment-analytics-section">
+
+    <h2>Assessment-wise Performance</h2>
+    <p>Based on saved assessment marks.</p>
+
+    <div class="assessment-analytics-grid">
+
+        <div class="class-analytics-card">
+            <p>IA 1 Average</p>
+            <h2 id="ia1Average">--</h2>
+            <p id="ia1Progress">--</p>
+        </div>
+
+        <div class="class-analytics-card">
+            <p>IA 2 Average</p>
+            <h2 id="ia2Average">--</h2>
+            <p id="ia2Progress">--</p>
+        </div>
+
+        <div class="class-analytics-card">
+            <p>Assignment Average</p>
+            <h2 id="assignmentAverage">--</h2>
+            <p id="assignmentProgress">--</p>
+        </div>
+
+    </div>
+
+    <div class="class-chart-panel">
+        <h3>Assessment Performance Comparison</h3>
+        <div id="assessmentComparison"></div>
+    </div>
+
+</div>
+<div class="class-analytics-panels">
+
+        <div class="class-chart-panel">
+            <h3>Marks Distribution</h3>
+            <p>Number of evaluated students in each range.</p>
+            <div id="marksDistribution"></div>
+        </div>
+
+        <div class="class-chart-panel">
+            <h3>Result Overview</h3>
+
+            <div class="result-donut" id="resultDonut">
+                <div class="result-donut-center">
+                    <h2 id="donutPercentage">--</h2>
+                    <p>Pass Rate</p>
+                </div>
+            </div>
+
+            <div class="result-legend">
+                <p>Passed <strong id="passedStudents">0</strong></p>
+                <p>Failed <strong id="failedStudents">0</strong></p>
+                <p>Pending <strong id="pendingStudents">0</strong></p>
+            </div>
+        </div>
+
+        <div class="class-chart-panel">
+            <h3>Top 5 Performers</h3>
+            <div id="topPerformers"></div>
+        </div>
+
+        <div class="class-chart-panel">
+            <h3>Students Needing Improvement</h3>
+            <div id="improvementStudents"></div>
+        </div>
+
+    </div>
+
+    <p id="analyticsMessage" role="status"></p>
+
+</section>
+
+            <section class="dashboard-panel classroom-section"
+    id="reportsPanel" hidden>
+
+    <h2>Classroom Academic Reports</h2>
+    <p>Export subject-specific academic performance reports.</p>
+
+    <div class="classroom-report-grid">
+
+        <div class="classroom-report-card">
+            <div class="report-file-icon excel-icon">XLSX</div>
+
+            <h3>Excel Academic Report</h3>
+
+            <p>Download a formatted spreadsheet containing
+            student records, marks, results and statistics.</p>
+
+            <button id="downloadClassExcel"
+                class="report-excel-button">
+                Download Excel
+            </button>
+        </div>
+
+        <div class="classroom-report-card">
+            <div class="report-file-icon pdf-icon">PDF</div>
+
+            <h3>PDF Academic Report</h3>
+
+            <p>Generate a professional printable report
+            for academic documentation.</p>
+
+            <button id="downloadClassPDF"
+                class="directory-add-btn">
+                Print / Save PDF
+            </button>
+        </div>
+
+    </div>
+
+    <div class="allocation-notice">
+        <strong>Report Information</strong>
+        <p>Reports include saved marks only and use
+        the passing threshold selected in Analytics.</p>
+    </div>
+
+    <p id="classroomReportMessage" role="status"></p>
+
+</section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+
+
+
+

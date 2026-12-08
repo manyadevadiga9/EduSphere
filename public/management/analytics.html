@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/analytics.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/vendor/exceljs.min.js" defer></script>
+    <script src="/js/analytics.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Analytics & Reports</h2>
+                <p>Academic Intelligence</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1>Analytics & Reports</h1>
+
+                <p>Transform academic data into meaningful insights.</p>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128101;</span>
+                    <p>Total Students</p>
+                    <h2 id="analyticsTotal">--</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128200;</span>
+                    <p>Overall Average</p>
+                    <h2 id="analyticsAverage">--</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#127942;</span>
+                    <p>Highest Student Average</p>
+                    <h2 id="analyticsHighest">--</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128218;</span>
+                    <p>Total Subjects</p>
+                    <h2 id="analyticsSubjects">--</h2>
+                </article>
+
+            </div>
+
+            <p id="analyticsMessage" role="status"></p>
+
+            <div class="analytics-grid">
+
+                <section class="dashboard-panel">
+
+                    <h2>Subject-wise Performance</h2>
+                    <p>Average marks across all recorded subjects</p>
+
+                    <div id="subjectChart" class="subject-chart"></div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <h2>Student Enrollment</h2>
+                    <p>Active and inactive student distribution</p>
+
+                    <div id="enrollmentDonut"></div>
+
+                    <div class="chart-legend">
+
+                        <div>
+                            <span class="legend-dot active-dot"></span>
+                            Active Students
+                            <strong id="activeCount">--</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot inactive-dot"></span>
+                            Inactive Students
+                            <strong id="inactiveCount">--</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="dashboard-panel">
+
+                <h2>Marks Distribution</h2>
+                <p>Students grouped according to average academic marks</p>
+
+                <div id="marksDistribution"></div>
+
+            </section>
+
+            <section class="dashboard-panel">
+
+                <h2>Top Performing Students</h2>
+                <p>Top five students ranked by average marks</p>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student Name</th>
+                                <th>USN</th>
+                                <th>Subjects</th>
+                                <th>Average Marks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topStudents"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel report-panel">
+
+                <h2>Export Academic Reports</h2>
+
+                <p>Download academic records for institutional use.</p>
+
+                <div class="report-actions">
+
+                    <button id="exportCSV" class="report-button csv-button" disabled>
+
+                        <span>&#128202;</span>
+
+                        <strong>Download Excel</strong>
+
+                        <small>Formatted academic student report (.xlsx)</small>
+
+                    </button>
+
+                    <button id="exportPDF" class="report-button pdf-button" disabled>
+
+                        <span>&#128196;</span>
+
+                        <strong>Print / Save PDF</strong>
+
+                        <small>Academic analytics summary</small>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+

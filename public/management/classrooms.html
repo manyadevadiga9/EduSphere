@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Classrooms | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/classrooms.css">
+
+    <script src="/js/management.js" defer></script>
+    <script src="/js/classrooms.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>My Classrooms</h2>
+                <p>Faculty Academic Workspace</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>My Classrooms</h1>
+                <p>Manage your subjects, classrooms and student performance.</p>
+            </div>
+
+            <div class="classroom-stats">
+
+                <div class="classroom-stat">
+                    <span>Active Classrooms</span>
+                    <h2 id="classroomCount">0</h2>
+                    <p>Your teaching classrooms</p>
+                </div>
+
+                <div class="classroom-stat">
+                    <span>Student Enrollments</span>
+                    <h2 id="classroomStudentCount">0</h2>
+                    <p>Across active classrooms</p>
+                </div>
+
+                <div class="classroom-stat">
+                    <span>Subjects</span>
+                    <h2 id="classroomSubjectCount">0</h2>
+                    <p>Subjects you teach</p>
+                </div>
+
+            </div>
+
+            <section class="dashboard-panel">
+
+                <div class="directory-heading">
+                    <div>
+                        <h2>Your Classrooms</h2>
+                        <p>Create and manage your academic classrooms.</p>
+                    </div>
+
+                    <button class="directory-add-btn"
+                        id="createClassroomButton">
+                        + Create Classroom
+                    </button>
+                </div>
+
+                <div class="classroom-toolbar">
+
+                    <input type="search"
+                        id="classroomSearch"
+                        placeholder="Search subject, department or class">
+
+                    <select id="classroomStatus">
+                        <option value="active">Active Classrooms</option>
+                        <option value="archived">Archived Classrooms</option>
+                        <option value="all">All Classrooms</option>
+                    </select>
+
+                </div>
+
+                <p id="classroomMessage" role="status"></p>
+
+                <div class="classroom-grid" id="classroomGrid">
+
+                    <div class="classroom-empty">
+                        <h3>No classrooms yet</h3>
+                        <p>Create your first classroom to get started.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <dialog id="classroomDialog" class="classroom-dialog">
+
+                <div class="classroom-dialog-heading">
+                    <div>
+                        <h2>Create Classroom</h2>
+                        <p>Enter your teaching details.</p>
+                    </div>
+                    <button type="button"
+                        id="closeClassroomDialog"
+                        aria-label="Close">&times;</button>
+                </div>
+
+                <form id="classroomForm" class="student-form">
+
+                    <div class="student-form-grid">
+
+                        <div class="student-field">
+                            <label for="classDepartment">Department *</label>
+                            <select id="classDepartment" required>
+                                <option value="">Select Department</option>
+                                <option value="ISE">ISE</option>
+                                <option value="CSE">CSE</option>
+                                <option value="AIML">AIML</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                                <option value="ME">Mechanical</option>
+                                <option value="CIVIL">Civil</option>
+                            </select>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="classSemester">Semester *</label>
+                            <select id="classSemester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="classSubject">Subject Name *</label>
+                            <input id="classSubject"
+                                maxlength="100"
+                                placeholder="Enter subject name"
+                                required>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="classSubjectCode">Subject Code *</label>
+                            <input id="classSubjectCode"
+                                maxlength="30"
+                                placeholder="Enter subject code"
+                                required>
+                        </div>
+
+                        
+
+                    </div>
+
+                    <fieldset class="classroom-sections">
+
+                        <legend>Select Sections *</legend>
+
+                        <div class="section-options">
+                            <label><input type="checkbox" name="section" value="A"> Section A</label>
+                            <label><input type="checkbox" name="section" value="B"> Section B</label>
+                            <label><input type="checkbox" name="section" value="C"> Section C</label>
+                            <label><input type="checkbox" name="section" value="D"> Section D</label>
+                        </div>
+
+                    </fieldset>
+
+                    
+
+                    <p id="createClassroomMessage" role="status"></p>
+
+                    <div class="student-form-actions">
+                        <button type="button"
+                            class="secondary-form-btn"
+                            id="cancelClassroom">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                            class="directory-add-btn"
+                            id="saveClassroom">
+                            Create Classroom
+                        </button>
+                    </div>
+
+                </form>
+
+            </dialog>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+

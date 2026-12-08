@@ -1,0 +1,273 @@
+﻿.classroom-back {
+    display: inline-flex;
+    color: #93c5fd;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.classroom-back:hover {
+    color: #ffffff;
+}
+
+#classroomState {
+    margin-top: 12px;
+}
+
+.individual-classroom-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.individual-stat {
+    background: #142740;
+    border: 1px solid #34465e;
+    border-radius: 15px;
+    padding: 24px;
+}
+
+.individual-stat p {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.individual-stat h2 {
+    color: #93c5fd;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.individual-stat span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.classroom-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.classroom-tab {
+    padding: 13px 22px;
+    background: #142740;
+    color: #94a3b8;
+    border: 1px solid #34465e;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.classroom-tab.active {
+    background: #2563eb;
+    color: white;
+    border-color: #60a5fa;
+}
+
+.classroom-tab:hover {
+    border-color: #60a5fa;
+}
+
+.classroom-search-bar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.classroom-search-bar input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    background: #0d1c30;
+    color: #e2e8f0;
+    border: 1px solid #34465e;
+    border-radius: 8px;
+}
+
+#studentListCount {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.classroom-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.classroom-student-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.classroom-student-table th,
+.classroom-student-table td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.classroom-student-table th {
+    color: #94a3b8;
+    background: #0d1c30;
+    font-size: 12px;
+}
+
+.classroom-student-table td {
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.classroom-student-table tbody tr:hover {
+    background: rgba(96,165,250,0.05);
+}
+
+.classroom-student-active {
+    color: #34d399 !important;
+}
+
+#emptyClassroom {
+    text-align: center;
+    padding: 45px 15px;
+    color: #94a3b8;
+}
+
+#emptyClassroom h3 {
+    color: #e2e8f0;
+    margin-bottom: 12px;
+}
+
+#classroomPageMessage {
+    color: #fca5a5;
+    margin: 15px 0;
+}
+
+#classroomPageMessage.success {
+    color: #34d399;
+}
+
+.classroom-section[hidden],
+#emptyClassroom[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1000px) {
+    .individual-classroom-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .individual-classroom-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .classroom-tab {
+        flex: 1;
+        padding: 12px;
+    }
+}
+
+.marks-instruction {
+    padding: 20px;
+    margin: 24px 0;
+    background: #162f49;
+    border: 1px solid #285b85;
+    border-radius: 12px;
+}
+
+.marks-instruction strong {
+    color: #93c5fd;
+}
+
+.marks-instruction p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.subject-mark-input {
+    width: 100px;
+    padding: 12px;
+    background: #0d1c30;
+    color: #f8fafc;
+    border: 1px solid #405775;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.subject-mark-input:focus {
+    border-color: #60a5fa;
+    outline: none;
+}
+
+.subject-mark-input.invalid {
+    border-color: #fb7185;
+}
+
+.mark-entered {
+    color: #34d399 !important;
+}
+
+.mark-pending {
+    color: #fbbf24 !important;
+}
+
+.mark-invalid {
+    color: #fb7185 !important;
+}
+
+#marksProgress {
+    color: #93c5fd;
+    font-size: 13px;
+}
+
+#subjectMarksMessage {
+    margin-top: 20px;
+    color: #fca5a5;
+}
+
+#subjectMarksMessage.success {
+    color: #34d399;
+}
+
+#saveSubjectMarks:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Classroom Assessment Upgrade */
+
+#marksPanel .classroom-student-table {
+    min-width: 950px;
+}
+
+#marksPanel .subject-mark-input {
+    width: 82px;
+    padding: 11px;
+}
+
+.classroom-assessment-total {
+    color: #34d399 !important;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+#marksPanel .mark-entered,
+#marksPanel .mark-pending,
+#marksPanel .mark-invalid {
+    font-weight: 600;
+    font-size: 13px;
+}
+

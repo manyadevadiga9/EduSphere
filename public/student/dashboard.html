@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | EduSphere</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/student-portal.css">
+
+    <script src="/js/student.js" defer></script>
+    <script src="/js/student-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Student Dashboard</h2>
+                <p>Academic Workspace</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="studentAvatar">S</div>
+
+                <div>
+                    <strong id="studentName"></strong>
+                    <p>Student</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+
+                <h1 id="studentWelcome">Welcome to EduSphere</h1>
+
+                <p>Your academic journey, all in one place.</p>
+
+                <p id="studentAcademicInfo"></p>
+
+            </div>
+
+            <p id="studentDashboardMessage" role="status"></p>
+
+            <section id="studentAccountNotice"
+                class="student-account-notice" hidden>
+
+                <h2 id="accountNoticeTitle"></h2>
+                <p id="accountNoticeText"></p>
+
+            </section>
+
+            <div id="studentDashboardWorkspace" hidden>
+
+                <div class="stats-grid student-dashboard-stats">
+
+                    <article class="stat-card">
+                        <p>Enrolled Subjects</p>
+                        <h2 id="enrolledSubjects">--</h2>
+                        <span>Current semester</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Average Marks</p>
+                        <h2 id="studentOverallAverage">--</h2>
+                        <span>Evaluated subjects</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Highest Marks</p>
+                        <h2 id="studentHighestMarks">--</h2>
+                        <span>Best subject score</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Pending Subjects</p>
+                        <h2 id="studentPendingSubjects">--</h2>
+                        <span>Awaiting evaluation</span>
+                    </article>
+
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="directory-heading">
+
+                        <div>
+                            <h2>Academic Performance</h2>
+                            <p>Your current semester subject totals.</p>
+                        </div>
+
+                        <a href="/student/performance.html"
+                            class="secondary-form-btn">
+                            View Performance
+                        </a>
+
+                    </div>
+
+                    <div id="studentPerformanceChart"></div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <div class="directory-heading">
+
+                        <div>
+                            <h2>Academic Marks Overview</h2>
+                            <p>Latest saved assessment marks.</p>
+                        </div>
+
+                        <a href="/student/marks.html"
+                            class="secondary-form-btn">
+                            View All Marks
+                        </a>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="student-directory-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>IA 1 / 40</th>
+                                    <th>IA 2 / 40</th>
+                                    <th>Assignment / 20</th>
+                                    <th>Total / 100</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentRecentMarks"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="dashboard-panel">
+
+                    <h2>Quick Access</h2>
+
+                    <div class="student-quick-links">
+
+                        <a href="/student/subjects.html">
+                            <strong>My Subjects</strong>
+                            <span>View enrolled subjects</span>
+                        </a>
+
+                        <a href="/student/marks.html">
+                            <strong>My Marks</strong>
+                            <span>View academic assessments</span>
+                        </a>
+
+                        <a href="/student/enrollment.html">
+                            <strong>Enrollment Details</strong>
+                            <span>View academic information</span>
+                        </a>
+
+                        <a href="/student/profile.html">
+                            <strong>My Profile</strong>
+                            <span>View personal information</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+﻿.analytics-threshold {
+    max-width: 240px;
+    margin: 25px 0;
+}
+
+.class-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.class-analytics-card {
+    background: #142740;
+    border: 1px solid #34465e;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.class-analytics-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.class-analytics-card h2 {
+    color: #93c5fd;
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+#analyticsHighest,
+#analyticsPassRate {
+    color: #34d399;
+}
+
+#analyticsLowest {
+    color: #fb7185;
+}
+
+.class-analytics-panels {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.class-chart-panel {
+    background: #142740;
+    border: 1px solid #34465e;
+    border-radius: 15px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.class-chart-panel h3 {
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+.class-chart-panel p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.distribution-row {
+    margin: 20px 0;
+}
+
+.distribution-label {
+    display: flex;
+    justify-content: space-between;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.distribution-track {
+    height: 12px;
+    background: #263b53;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.distribution-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.result-donut {
+    width: 165px;
+    height: 165px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: #34465e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-donut-center {
+    width: 125px;
+    height: 125px;
+    background: #142740;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-donut-center h2 {
+    color: #34d399;
+    font-size: 26px;
+}
+
+.result-legend p {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+#passedStudents {
+    color: #34d399;
+}
+
+#failedStudents {
+    color: #fb7185;
+}
+
+#pendingStudents {
+    color: #fbbf24;
+}
+
+.performance-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #34465e;
+}
+
+.performance-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.performance-name strong {
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.performance-score {
+    font-weight: 600;
+    color: #93c5fd;
+}
+
+#analyticsMessage {
+    margin-top: 20px;
+    color: #fca5a5;
+}
+
+@media (max-width: 1100px) {
+    .class-analytics-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .class-analytics-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+.classroom-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+    margin: 30px 0;
+}
+
+.classroom-report-card {
+    padding: 30px;
+    border-radius: 16px;
+    background: #142740;
+    border: 1px solid #34465e;
+}
+
+.classroom-report-card h3 {
+    color: #f8fafc;
+    margin: 20px 0 12px;
+}
+
+.classroom-report-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.report-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 75px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.excel-icon {
+    background: #14532d;
+    color: #86efac;
+}
+
+.pdf-icon {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+.report-excel-button {
+    padding: 13px 24px;
+    background: #166534;
+    color: white;
+    border: 1px solid #22c55e;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-excel-button:hover {
+    background: #15803d;
+}
+
+#classroomReportMessage {
+    color: #fca5a5;
+    margin: 20px 0;
+}
+
+#classroomReportMessage.success {
+    color: #34d399;
+}
+
+#printClassroomReport {
+    display: none;
+}
+
+@media (max-width: 750px) {
+    .classroom-report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 15mm;
+    }
+
+    body.classroom-printing {
+        background: white !important;
+        color: black !important;
+    }
+
+    body.classroom-printing > :not(#printClassroomReport) {
+        display: none !important;
+    }
+
+    #printClassroomReport {
+        display: block !important;
+        color: black;
+        background: white;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+    }
+
+    #printClassroomReport h1,
+    #printClassroomReport h2 {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    #printClassroomReport p {
+        margin: 8px 0;
+    }
+
+    #printClassroomReport table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    #printClassroomReport th,
+    #printClassroomReport td {
+        border: 1px solid #777;
+        padding: 7px;
+        text-align: left;
+        color: black;
+    }
+
+    #printClassroomReport thead {
+        display: table-header-group;
+    }
+
+    #printClassroomReport tr {
+        break-inside: avoid;
+    }
+
+}
+
+
+/* Assessment Analytics */
+
+.assessment-analytics-section {
+    margin: 30px 0;
+}
+
+.assessment-analytics-section > h2 {
+    color: #f1f5f9;
+    margin-bottom: 10px;
+}
+
+.assessment-analytics-section > p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.assessment-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.assessment-analytics-grid h2 {
+    margin-bottom: 14px;
+}
+
+#ia1Average {
+    color: #60a5fa;
+}
+
+#ia2Average {
+    color: #a78bfa;
+}
+
+#assignmentAverage {
+    color: #34d399;
+}
+
+@media (max-width: 750px) {
+    .assessment-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+

@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | EduSphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/management.js" defer></script>
+    <script src="/js/add-student.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuButton"
+                    aria-label="Navigation">&#9776;</button>
+
+            <div>
+                <h2>Add Student</h2>
+                <p>Academic Administration</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName"></strong>
+                    <p>Management</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">
+                    ATRIA INSTITUTE OF TECHNOLOGY
+                </p>
+                <h1>Add New Student</h1>
+                <p>Create a new academic student record.</p>
+            </div>
+
+            <div class="student-entry-options">
+
+    <div class="student-entry-card selected">
+        <span class="entry-icon">&#43;</span>
+        <h3>Manual Entry</h3>
+        <p>Add an individual student record.</p>
+        <a href="#addStudentForm" class="directory-add-btn">
+            Add Student
+        </a>
+    </div>
+
+    <div class="student-entry-card">
+        <span class="entry-icon">&#8682;</span>
+        <h3>Excel Import</h3>
+        <p>Upload multiple student records at once.</p>
+        <a href="/management/import-students.html"
+            class="excel-import-btn">
+            Import Excel
+        </a>
+    </div>
+
+</div>
+
+<section class="dashboard-panel">
+
+                <h2>Personal and Academic Information</h2>
+                <p>Enter the student's details accurately.</p>
+
+                <form id="addStudentForm" class="student-form">
+
+                    <div class="student-form-grid">
+
+                        <div class="student-field">
+                            <label for="studentName">Full Name *</label>
+                            <input type="text"
+                                id="studentName"
+                                placeholder="Enter full name"
+                                required>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="rollNumber">USN *</label>
+                            <input type="text"
+                                id="rollNumber"
+                                placeholder="Example: 1AT24IS104"
+                                required>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="studentEmail">Email Address *</label>
+                            <input type="email"
+                                id="studentEmail"
+                                placeholder="Enter student email"
+                                required>
+                        </div>
+
+                        <div class="student-field">
+                            <label for="enrolledAt">Enrollment Date *</label>
+                            <input type="date"
+                                id="enrolledAt"
+                                required>
+                        </div>
+
+                        
+<div class="student-field">
+    <label for="department">Department *</label>
+    <select id="department" required>
+        <option value="">Select Department</option>
+        <option value="ISE">Information Science & Engineering</option>
+        <option value="CSE">Computer Science & Engineering</option>
+        <option value="AIML">Artificial Intelligence & Machine Learning</option>
+        <option value="ECE">Electronics & Communication</option>
+        <option value="EEE">Electrical & Electronics</option>
+        <option value="ME">Mechanical Engineering</option>
+        <option value="CIVIL">Civil Engineering</option>
+    </select>
+</div>
+
+<div class="student-field">
+    <label for="semester">Semester *</label>
+    <select id="semester" required>
+        <option value="">Select Semester</option>
+        <option value="1">1st Semester</option>
+        <option value="2">2nd Semester</option>
+        <option value="3">3rd Semester</option>
+        <option value="4">4th Semester</option>
+        <option value="5">5th Semester</option>
+        <option value="6">6th Semester</option>
+        <option value="7">7th Semester</option>
+        <option value="8">8th Semester</option>
+    </select>
+</div>
+
+<div class="student-field">
+    <label for="section">Section *</label>
+    <select id="section" required>
+        <option value="">Select Section</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+    </select>
+</div>
+
+<div class="student-field">
+    <label for="academicYear">Academic Year *</label>
+    <select id="academicYear" required>
+        <option value="">Select Academic Year</option>
+        <option value="2024-2025">2024-2025</option>
+        <option value="2025-2026">2025-2026</option>
+        <option value="2026-2027">2026-2027</option>
+        <option value="2027-2028">2027-2028</option>
+        <option value="2028-2029">2028-2029</option>
+    </select>
+</div>
+<div class="student-field">
+                            <label for="studentStatus">Enrollment Status</label>
+                            <select id="studentStatus">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section-divider"></div>
+
+                    
+
+                    <p id="addStudentMessage" role="status"></p>
+
+                    <div class="student-form-actions">
+
+                        <a href="/management/students.html"
+                           class="secondary-form-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                            class="directory-add-btn">
+                            Save Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+
+

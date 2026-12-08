@@ -1,0 +1,263 @@
+﻿
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+.subject-chart {
+    display: grid;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.analytics-bar-row {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.analytics-bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.analytics-bar-label strong {
+    color: #7dd3fc;
+}
+
+.analytics-bar-row progress {
+    appearance: none;
+    width: 100%;
+    height: 14px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #263b50;
+}
+
+.analytics-bar-row progress::-webkit-progress-bar {
+    background: #263b50;
+}
+
+.analytics-bar-row progress::-webkit-progress-value {
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+    border-radius: 20px;
+}
+
+.analytics-bar-row progress::-moz-progress-bar {
+    background: #38bdf8;
+}
+
+#enrollmentDonut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+}
+
+#enrollmentDonut svg {
+    width: 210px;
+    max-width: 100%;
+}
+
+.chart-legend {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.chart-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.chart-legend strong {
+    margin-left: auto;
+    color: white;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.active-dot {
+    background: #34d399;
+}
+
+.inactive-dot {
+    background: #fb7185;
+}
+
+#marksDistribution {
+    margin-top: 30px;
+}
+
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(56,189,248,0.12);
+    color: #7dd3fc;
+    font-weight: 700;
+}
+
+.rank-badge.first {
+    background: rgba(251,191,36,0.15);
+    color: #fbbf24;
+}
+
+.report-actions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.report-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.report-button span {
+    font-size: 30px;
+}
+
+.report-button strong {
+    font-size: 16px;
+}
+
+.report-button small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.csv-button {
+    background: rgba(16,185,129,0.10);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: #86efac;
+}
+
+.csv-button:hover {
+    background: rgba(16,185,129,0.20);
+}
+
+.pdf-button {
+    background: rgba(239,68,68,0.10);
+    border: 1px solid rgba(248,113,113,0.25);
+    color: #fca5a5;
+}
+
+.pdf-button:hover {
+    background: rgba(239,68,68,0.20);
+}
+
+.report-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#analyticsMessage {
+    color: #fca5a5;
+}
+
+@media (max-width: 900px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .sidebar,
+    .topbar,
+    .sidebar-overlay,
+    .report-panel,
+    .dashboard-stat-icon {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .content {
+        padding: 10px !important;
+    }
+
+    .dashboard-panel,
+    .stat-card,
+    .welcome-banner {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #cccccc;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+    }
+
+    .content h1,
+    .content h2,
+    .content p,
+    .content strong,
+    .content span,
+    .content small,
+    .content td,
+    .content th {
+        color: #111111 !important;
+    }
+
+    .dashboard-panel table thead,
+    .dashboard-panel table thead tr,
+    .dashboard-panel table th {
+        background: #eeeeee !important;
+    }
+
+    .dashboard-panel table td {
+        background: white !important;
+        color: black !important;
+    }
+
+    .table-wrapper {
+        overflow: visible !important;
+    }
+
+    .dashboard-panel table {
+        min-width: 0 !important;
+        font-size: 11px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Dashboard | EduSphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/management.js" defer></script>
+    <script src="/js/management-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuButton"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">&#9776;</button>
+
+            <div>
+                <h2>Management Dashboard</h2>
+                <p>Academic Administration</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <p>Management</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner">
+                <p class="campus-label">ATRIA INSTITUTE OF TECHNOLOGY</p>
+
+                <h1 id="welcomeName">Welcome</h1>
+
+                <p>Manage your academic ecosystem from one powerful workspace.</p>
+
+                <p id="dashboardDate"></p>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128101;</span>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">--</h2>
+                    <small>Registered academic records</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#10003;</span>
+                    <p>Active Students</p>
+                    <h2 id="activeStudents">--</h2>
+                    <small>Currently active students</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128202;</span>
+                    <p>Average Marks</p>
+                    <h2 id="averageMarks">--</h2>
+                    <small>Overall academic performance</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="dashboard-stat-icon">&#128737;</span>
+                    <p>Pending Accounts</p>
+                    <h2 id="pendingAccounts">--</h2>
+                    <small>Awaiting account linking</small>
+                </article>
+
+            </div>
+
+            <p id="dashboardMessage" role="status"></p>
+
+            <div class="dashboard-panels">
+
+                <section class="dashboard-panel">
+                    <h2>Academic Overview</h2>
+                    <p>Student enrollment distribution</p>
+
+                    <div id="enrollmentChart">
+                        Loading academic data...
+                    </div>
+                </section>
+
+                <section class="dashboard-panel">
+                    <h2>Quick Actions</h2>
+
+                    <div class="quick-actions">
+                        <a href="/management/add-student.html">+ Add New Student</a>
+                        <a href="/management/students.html">View Student Directory</a>
+                        <a href="/management/marks.html">Manage Academic Marks</a>
+                        <a href="/management/accounts.html">Review Student Accounts</a>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="dashboard-panel">
+                <h2>Recent Students</h2>
+                <p>Recently enrolled student records</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>USN</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentStudents"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="portal-footer">
+                EduSphere | Atria Institute of Technology
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
